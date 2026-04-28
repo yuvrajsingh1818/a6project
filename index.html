@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoBank — Modern Banking</title>
+    <meta name="description" content="NeoBank — A modern, secure, and intuitive bank account management system." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- =============================
+       TOAST NOTIFICATION
+  ============================== -->
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <!-- =============================
+       LOGIN PAGE
+  ============================== -->
+    <section id="page-login" class="page active">
+        <div class="login-bg">
+            <div class="login-blob blob-1"></div>
+            <div class="login-blob blob-2"></div>
+        </div>
+
+        <div class="login-container">
+            <!-- Brand -->
+            <div class="login-brand">
+                <div class="brand-icon"><i class="fa-solid fa-landmark"></i></div>
+                <h1 class="brand-name">NeoBank</h1>
+                <p class="brand-tagline">Banking reimagined for the modern era</p>
+            </div>
+
+            <!-- Login Form Card -->
+            <div class="card login-card">
+                <h2 class="card-title">Welcome Back</h2>
+                <p class="card-subtitle">Sign in to your account</p>
+
+                <form id="login-form" novalidate>
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label for="login-username" class="form-label">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" id="login-username" class="form-input" placeholder="Enter your username"
+                                autocomplete="username" />
+                        </div>
+                        <span class="field-error" id="err-username"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="login-password" class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="login-password" class="form-input"
+                                placeholder="Enter your password" autocomplete="current-password" />
+                            <button type="button" class="toggle-password" id="toggle-pwd"
+                                aria-label="Toggle password visibility">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="err-password"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="btn-login">
+                        <span class="btn-text">Sign In</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="divider"><span>or</span></div>
+
+                <p class="login-footer">
+                    Don't have an account?
+                    <a href="#" id="link-create-account" class="link">Create Account</a>
+                </p>
+
+                <!-- Demo hint -->
+                <div class="demo-hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Demo: use any username & password</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================
+       CREATE ACCOUNT PAGE
+  ============================== -->
+    <section id="page-register" class="page">
+        <div class="login-bg">
+            <div class="login-blob blob-1"></div>
+            <div class="login-blob blob-2"></div>
+        </div>
+
+        <div class="login-container">
+            <div class="login-brand">
+                <div class="brand-icon"><i class="fa-solid fa-landmark"></i></div>
+                <h1 class="brand-name">NeoBank</h1>
+                <p class="brand-tagline">Join millions of happy customers</p>
+            </div>
+
+            <div class="card login-card">
+                <h2 class="card-title">Create Account</h2>
+                <p class="card-subtitle">Open your free bank account today</p>
+
+                <form id="register-form" novalidate>
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="reg-name" class="form-label">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-id-card input-icon"></i>
+                            <input type="text" id="reg-name" class="form-input" placeholder="John Doe" />
+                        </div>
+                        <span class="field-error" id="err-reg-name"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="reg-email" class="form-label">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" id="reg-email" class="form-input" placeholder="john@example.com" />
+                        </div>
+                        <span class="field-error" id="err-reg-email"></span>
+                    </div>
+
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label for="reg-username" class="form-label">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" id="reg-username" class="form-input" placeholder="johndoe123" />
+                        </div>
+                        <span class="field-error" id="err-reg-username"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="reg-password" class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="reg-password" class="form-input"
+                                placeholder="Min 6 characters" />
+                        </div>
+                        <span class="field-error" id="err-reg-password"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="btn-register">
+                        <span class="btn-text">Open Account</span>
+                        <i class="fa-solid fa-check"></i>
+                    </button>
+                </form>
+
+                <div class="divider"><span>or</span></div>
+
+                <p class="login-footer">
+                    Already have an account?
+                    <a href="#" id="link-back-login" class="link">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================
+       MAIN APP (Post-Login)
+  ============================== -->
+    <div id="app" class="app hidden">
+
+        <!-- ---- SIDEBAR NAVIGATION ---- -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-icon sm"><i class="fa-solid fa-landmark"></i></div>
+                <span class="sidebar-brand">NeoBank</span>
+                <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-pie nav-icon"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="account" id="nav-account">
+                    <i class="fa-solid fa-wallet nav-icon"></i>
+                    <span>Account Details</span>
+                </a>
+                <a href="#" class="nav-item" data-page="transactions" id="nav-transactions">
+                    <i class="fa-solid fa-right-left nav-icon"></i>
+                    <span>Transactions</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-logout" id="btn-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- ---- MAIN CONTENT ---- -->
+        <main class="main-content" id="main-content">
+
+            <!-- TOP NAVBAR -->
+            <header class="topbar">
+                <button class="hamburger" id="hamburger" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="topbar-title" id="topbar-title">Dashboard</div>
+                <div class="topbar-user">
+                    <div class="user-avatar" id="user-avatar">J</div>
+                    <span class="user-name-short" id="user-name-short">John</span>
+                </div>
+            </header>
+
+            <!-- ========================
+           DASHBOARD PAGE
+      ========================= -->
+            <div class="app-page active" id="app-dashboard">
+
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <p class="welcome-sub">Good day,</p>
+                        <h2 class="welcome-name" id="welcome-name">John Doe</h2>
+                        <p class="welcome-info">Here's your financial overview</p>
+                    </div>
+                    <div class="welcome-illustration">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <!-- Balance Card -->
+                    <div class="stat-card balance-card">
+                        <div class="stat-card-header">
+                            <span class="stat-label">Total Balance</span>
+                            <div class="stat-icon balance-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        </div>
+                        <div class="stat-value" id="dash-balance">₹0.00</div>
+                        <div class="stat-footer">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            <span>Available funds</span>
+                        </div>
+                    </div>
+
+                    <!-- Income Card -->
+                    <div class="stat-card income-card">
+                        <div class="stat-card-header">
+                            <span class="stat-label">Total Deposits</span>
+                            <div class="stat-icon income-icon"><i class="fa-solid fa-arrow-down-to-bracket"></i></div>
+                        </div>
+                        <div class="stat-value" id="dash-deposits">₹0.00</div>
+                        <div class="stat-footer">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Credited amount</span>
+                        </div>
+                    </div>
+
+                    <!-- Expenses Card -->
+                    <div class="stat-card expense-card">
+                        <div class="stat-card-header">
+                            <span class="stat-label">Total Withdrawals</span>
+                            <div class="stat-icon expense-icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+                        </div>
+                        <div class="stat-value" id="dash-withdrawals">₹0.00</div>
+                        <div class="stat-footer">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                            <span>Debited amount</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section-heading">
+                    <h3>Quick Actions</h3>
+                    <span>Manage your money</span>
+                </div>
+                <div class="quick-actions">
+                    <button class="action-card" id="qa-deposit" data-action="deposit">
+                        <div class="action-icon deposit-action">
+                            <i class="fa-solid fa-arrow-down-to-bracket"></i>
+                        </div>
+                        <span class="action-label">Deposit</span>
+                    </button>
+                    <button class="action-card" id="qa-withdraw" data-action="withdraw">
+                        <div class="action-icon withdraw-action">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                        </div>
+                        <span class="action-label">Withdraw</span>
+                    </button>
+                    <button class="action-card" id="qa-transfer" data-action="transfer">
+                        <div class="action-icon transfer-action">
+                            <i class="fa-solid fa-right-left"></i>
+                        </div>
+                        <span class="action-label">Transfer</span>
+                    </button>
+                    <button class="action-card" id="qa-history" data-action="history">
+                        <div class="action-icon history-action">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <span class="action-label">History</span>
+                    </button>
+                </div>
+
+                <!-- Recent Transactions (Dashboard) -->
+                <div class="section-heading">
+                    <h3>Recent Transactions</h3>
+                    <a href="#" id="view-all-txns" class="link">View All</a>
+                </div>
+                <div class="card">
+                    <div id="recent-txns-list" class="txn-list">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-receipt"></i>
+                            <p>No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /app-dashboard -->
+
+            <!-- ========================
+           ACCOUNT DETAILS PAGE
+      ========================= -->
+            <div class="app-page" id="app-account">
+                <div class="page-header">
+                    <h2>Account Details</h2>
+                    <p>Your personal banking information</p>
+                </div>
+
+                <!-- Account Info Card -->
+                <div class="card account-info-card">
+                    <div class="account-avatar" id="acc-avatar">J</div>
+                    <div class="account-info-grid">
+                        <div class="info-row">
+                            <span class="info-label">Account Holder</span>
+                            <span class="info-value" id="acc-holder">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Account Number</span>
+                            <span class="info-value mono" id="acc-number">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email Address</span>
+                            <span class="info-value" id="acc-email">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Account Type</span>
+                            <span class="info-value"><span class="badge badge-blue">Savings Account</span></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Account Status</span>
+                            <span class="info-value"><span class="badge badge-green">Active</span></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Current Balance</span>
+                            <span class="info-value balance-highlight" id="acc-balance">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaction History Table -->
+                <div class="section-heading">
+                    <h3>Transaction History</h3>
+                    <span id="txn-count">0 records</span>
+                </div>
+
+                <div class="card table-card">
+                    <div class="table-wrapper">
+                        <table class="txn-table" id="txn-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Balance After</th>
+                                </tr>
+                            </thead>
+                            <tbody id="txn-table-body">
+                                <tr>
+                                    <td colspan="6" class="table-empty">No transactions found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div><!-- /app-account -->
+
+            <!-- ========================
+           TRANSACTIONS PAGE
+      ========================= -->
+            <div class="app-page" id="app-transactions">
+                <div class="page-header">
+                    <h2>Transactions</h2>
+                    <p>Deposit, withdraw, or transfer funds</p>
+                </div>
+
+                <!-- Tab Switcher -->
+                <div class="tab-bar" role="tablist">
+                    <button class="tab-btn active" data-tab="tab-deposit" role="tab" aria-selected="true"
+                        id="tabBtn-deposit">
+                        <i class="fa-solid fa-arrow-down-to-bracket"></i> Deposit
+                    </button>
+                    <button class="tab-btn" data-tab="tab-withdraw" role="tab" aria-selected="false"
+                        id="tabBtn-withdraw">
+                        <i class="fa-solid fa-arrow-up-from-bracket"></i> Withdraw
+                    </button>
+                    <button class="tab-btn" data-tab="tab-transfer" role="tab" aria-selected="false"
+                        id="tabBtn-transfer">
+                        <i class="fa-solid fa-right-left"></i> Transfer
+                    </button>
+                </div>
+
+                <!-- ---- DEPOSIT FORM ---- -->
+                <div class="tab-content active" id="tab-deposit" role="tabpanel">
+                    <div class="card form-card">
+                        <div class="form-card-header deposit-header">
+                            <div class="form-card-icon"><i class="fa-solid fa-arrow-down-to-bracket"></i></div>
+                            <div>
+                                <h3>Deposit Money</h3>
+                                <p>Add funds to your account</p>
+                            </div>
+                        </div>
+
+                        <form id="deposit-form" novalidate>
+                            <div class="form-group">
+                                <label for="dep-amount" class="form-label">Amount (₹)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-indian-rupee-sign input-icon"></i>
+                                    <input type="number" id="dep-amount" class="form-input" placeholder="Enter amount"
+                                        min="1" />
+                                </div>
+                                <span class="field-error" id="err-dep-amount"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dep-desc" class="form-label">Description (Optional)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-note-sticky input-icon"></i>
+                                    <input type="text" id="dep-desc" class="form-input"
+                                        placeholder="e.g. Salary, Gift..." />
+                                </div>
+                            </div>
+
+                            <!-- Quick amount selector -->
+                            <div class="quick-amounts">
+                                <span class="qa-label">Quick:</span>
+                                <button type="button" class="qa-chip" data-amt="500">₹500</button>
+                                <button type="button" class="qa-chip" data-amt="1000">₹1,000</button>
+                                <button type="button" class="qa-chip" data-amt="5000">₹5,000</button>
+                                <button type="button" class="qa-chip" data-amt="10000">₹10,000</button>
+                            </div>
+
+                            <div class="balance-preview">
+                                <span>Current Balance:</span>
+                                <strong id="dep-preview-bal">₹0.00</strong>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full btn-deposit">
+                                <i class="fa-solid fa-arrow-down-to-bracket"></i>
+                                <span>Deposit Funds</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ---- WITHDRAW FORM ---- -->
+                <div class="tab-content" id="tab-withdraw" role="tabpanel">
+                    <div class="card form-card">
+                        <div class="form-card-header withdraw-header">
+                            <div class="form-card-icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+                            <div>
+                                <h3>Withdraw Money</h3>
+                                <p>Withdraw funds from your account</p>
+                            </div>
+                        </div>
+
+                        <form id="withdraw-form" novalidate>
+                            <div class="form-group">
+                                <label for="wd-amount" class="form-label">Amount (₹)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-indian-rupee-sign input-icon"></i>
+                                    <input type="number" id="wd-amount" class="form-input" placeholder="Enter amount"
+                                        min="1" />
+                                </div>
+                                <span class="field-error" id="err-wd-amount"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="wd-desc" class="form-label">Description (Optional)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-note-sticky input-icon"></i>
+                                    <input type="text" id="wd-desc" class="form-input"
+                                        placeholder="e.g. Grocery, Bills..." />
+                                </div>
+                            </div>
+
+                            <div class="quick-amounts">
+                                <span class="qa-label">Quick:</span>
+                                <button type="button" class="qa-chip" data-amt="200">₹200</button>
+                                <button type="button" class="qa-chip" data-amt="500">₹500</button>
+                                <button type="button" class="qa-chip" data-amt="1000">₹1,000</button>
+                                <button type="button" class="qa-chip" data-amt="2000">₹2,000</button>
+                            </div>
+
+                            <div class="balance-preview">
+                                <span>Available Balance:</span>
+                                <strong id="wd-preview-bal">₹0.00</strong>
+                            </div>
+
+                            <button type="submit" class="btn btn-danger btn-full">
+                                <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                                <span>Withdraw Funds</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ---- TRANSFER FORM ---- -->
+                <div class="tab-content" id="tab-transfer" role="tabpanel">
+                    <div class="card form-card">
+                        <div class="form-card-header transfer-header">
+                            <div class="form-card-icon"><i class="fa-solid fa-right-left"></i></div>
+                            <div>
+                                <h3>Transfer Money</h3>
+                                <p>Send money to another account</p>
+                            </div>
+                        </div>
+
+                        <form id="transfer-form" novalidate>
+                            <div class="form-group">
+                                <label for="tr-recipient" class="form-label">Recipient Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-user input-icon"></i>
+                                    <input type="text" id="tr-recipient" class="form-input"
+                                        placeholder="Recipient's full name" />
+                                </div>
+                                <span class="field-error" id="err-tr-recipient"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tr-account" class="form-label">Recipient Account No.</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-hashtag input-icon"></i>
+                                    <input type="text" id="tr-account" class="form-input"
+                                        placeholder="12-digit account number" maxlength="12" />
+                                </div>
+                                <span class="field-error" id="err-tr-account"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tr-amount" class="form-label">Amount (₹)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-indian-rupee-sign input-icon"></i>
+                                    <input type="number" id="tr-amount" class="form-input" placeholder="Enter amount"
+                                        min="1" />
+                                </div>
+                                <span class="field-error" id="err-tr-amount"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tr-note" class="form-label">Remarks (Optional)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-note-sticky input-icon"></i>
+                                    <input type="text" id="tr-note" class="form-input"
+                                        placeholder="e.g. Rent, Loan repayment..." />
+                                </div>
+                            </div>
+
+                            <div class="balance-preview">
+                                <span>Available Balance:</span>
+                                <strong id="tr-preview-bal">₹0.00</strong>
+                            </div>
+
+                            <button type="submit" class="btn btn-transfer btn-full">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Money</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div><!-- /app-transactions -->
+
+        </main>
+    </div><!-- /app -->
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
